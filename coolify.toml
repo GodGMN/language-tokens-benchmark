@@ -1,0 +1,7 @@
+project = "Token Golf"
+domain = "tokengolf.gimeno.dev"
+
+[apps.Front]
+dockerfile = "site/Dockerfile"
+port = 80
+watch = ["results/dataset.csv", "results/dataset.json", "site/**"]
