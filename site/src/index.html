@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Token Golf — how many tokens does an agent need, per language?</title>
+  <title>Token Golf: how many tokens does an agent need, per language?</title>
   <meta name="description" content="One AI agent implements the same program in Python, JavaScript, Go, Rust and C. {{sessions}} sessions later: the language order depends on the task, and on which run you got." />
   <meta name="theme-color" content="#111111" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="es" href="https://tokengolf.gimeno.dev/es/" />
   <link rel="alternate" hreflang="x-default" href="https://tokengolf.gimeno.dev/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Token Golf — Language Tokens Benchmark" />
+  <meta property="og:title" content="Token Golf" />
   <meta property="og:description" content="Same program, five languages, one AI agent. How many tokens to get past the referee?" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@sergiogmn" />
@@ -34,16 +34,15 @@
 
   <main id="top">
     <section class="hero">
-      <p class="kicker">LANGUAGE TOKENS BENCHMARK</p>
       <h1>Token Golf<span class="cursor" aria-hidden="true"></span></h1>
       <p class="lede">The same program, written in five languages by the same AI agent.</p>
       {{board}}
-      <p class="chart-note">Output tokens per session, fewest first. Hover or tap a language to find it in every column.</p>
+      <p class="chart-note">Output tokens per session, fewest first.</p>
       <p class="say">Rust uses the most tokens on the workflow engine and the fewest on the expression evaluator. Python wins JSON Patch and comes last on expressions. No language holds its place across all three tasks.</p>
     </section>
 
     <section class="block" id="variance">
-      <h2><span>01</span> Same prompt, same model, very different runs</h2>
+      <h2>Same prompt, same model, very different runs</h2>
       <p class="say">The workflow engine was run six times per language. Python's cheapest run used {{py_min}} output tokens and its most expensive used {{py_max}}. The gap between runs of the same language is bigger than the gap between the top three languages.</p>
       <div class="seg" role="tablist" aria-label="Metric">
         <button type="button" role="tab" aria-selected="true" data-show="strip-output">Output tokens</button>
@@ -53,12 +52,12 @@
       <div class="panel" id="strip-total" hidden>{{strip_total}}
         <p class="chart-note">On total tokens, JavaScript's most expensive run used {{js_total_ratio}}× as many as its cheapest.</p>
       </div>
-      <p class="chart-note">Each dot is one run. The amber tick is the median.</p>
+      <p class="chart-note">Amber tick: median.</p>
       <p class="caveat">Six runs per language aren't enough to say which language is cheapest.</p>
     </section>
 
     <section class="block" id="meter">
-      <h2><span>02</span> What the token count includes</h2>
+      <h2>What the token count includes</h2>
       <p class="say">{{cache_pct}}% of all tokens processed were cached context: the agent re-reading conversation it had already seen. Per session it ranged from {{cache_lo}}% to {{cache_hi}}%. The longer a session runs, the more it re-reads, so total tokens mostly track how long the agent kept going. That's why the leaderboard counts output tokens.</p>
       {{composition}}
       <ul class="notes">
@@ -69,7 +68,7 @@
     </section>
 
     <section class="block" id="how">
-      <h2><span>03</span> The course</h2>
+      <h2>Method</h2>
       <ol class="course">
         <li><b>One spec.</b> A fully specified CLI program: JSON in, JSON out, deterministic, with a closed set of error codes.</li>
         <li><b>Five players.</b> Python, JavaScript, Go, Rust and C. Each gets an independent agent session with tools, a shell and room to self-test.</li>
@@ -85,7 +84,7 @@
     </section>
 
     <section class="block" id="fine-print">
-      <h2><span>04</span> The fine print</h2>
+      <h2>The fine print</h2>
       <div class="cards">
         <article><h3>Passing ≠ correct</h3><p>Every submission passes the scored fixtures, but a finite suite doesn't prove complete correctness. A review found two grader bugs, which have been fixed and rescored. No pass/fail result changed.</p></article>
         <article><h3>Not a frozen eval</h3><p>Some specs, fixtures and oracles were corrected after submissions were examined. The Git history records every change, but this wasn't a pre-registered evaluation.</p></article>
@@ -94,7 +93,7 @@
     </section>
 
     <section class="block" id="play">
-      <h2><span>05</span> Contribute</h2>
+      <h2>Contribute</h2>
       <p class="say">Every submission and the full test suite are in the repo, so you can check these numbers without running a model.</p>
       <div class="play">
         <div>
@@ -120,7 +119,7 @@ benchmark/<wbr>adapters/<wbr>&lt;lang&gt;.json</code></pre>
     </section>
 
     <section class="block" id="data">
-      <h2><span>06</span> Every sample</h2>
+      <h2>Every sample</h2>
       <p class="say">All {{sessions}} sessions, nothing filtered. Download <a href="dataset.csv">dataset.csv</a> or <a href="dataset.json">dataset.json</a>.</p>
       <details class="twin"><summary>Show all {{sessions}} rows</summary>{{samples_table}}</details>
     </section>

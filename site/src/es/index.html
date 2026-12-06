@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Token Golf — ¿cuántos tokens necesita un agente según el lenguaje?</title>
+  <title>Token Golf: ¿cuántos tokens necesita un agente según el lenguaje?</title>
   <meta name="description" content="Un agente de IA implementa el mismo programa en Python, JavaScript, Go, Rust y C. Tras {{sessions}} sesiones, el orden de los lenguajes depende de la tarea y de la ejecución que te toque." />
   <meta name="theme-color" content="#111111" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="x-default" href="https://tokengolf.gimeno.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:title" content="Token Golf — Language Tokens Benchmark" />
+  <meta property="og:title" content="Token Golf" />
   <meta property="og:description" content="El mismo programa, cinco lenguajes, un agente de IA. ¿Cuántos tokens hacen falta para pasar los tests?" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@sergiogmn" />
@@ -35,16 +35,15 @@
 
   <main id="top">
     <section class="hero">
-      <p class="kicker">LANGUAGE TOKENS BENCHMARK</p>
       <h1>Token Golf<span class="cursor" aria-hidden="true"></span></h1>
       <p class="lede">El mismo programa, escrito en cinco lenguajes por el mismo agente de IA.</p>
       {{board}}
-      <p class="chart-note">Tokens de salida por sesión, de menos a más. Pasa el ratón o toca un lenguaje para verlo en todas las columnas.</p>
+      <p class="chart-note">Tokens de salida por sesión, de menos a más.</p>
       <p class="say">Rust es el que más tokens gasta en el motor de workflows y el que menos en el evaluador de expresiones. Python gana en JSON Patch y queda último en expresiones. Ningún lenguaje mantiene su puesto en las tres tareas.</p>
     </section>
 
     <section class="block" id="variance">
-      <h2><span>01</span> Mismo prompt, mismo modelo, ejecuciones muy distintas</h2>
+      <h2>Mismo prompt, mismo modelo, ejecuciones muy distintas</h2>
       <p class="say">El motor de workflows se ejecutó seis veces por lenguaje. La ejecución más barata de Python usó {{py_min}} tokens de salida y la más cara {{py_max}}. La diferencia entre ejecuciones de un mismo lenguaje es mayor que la diferencia entre los tres primeros lenguajes.</p>
       <div class="seg" role="tablist" aria-label="Métrica">
         <button type="button" role="tab" aria-selected="true" data-show="strip-output">Tokens de salida</button>
@@ -54,12 +53,12 @@
       <div class="panel" id="strip-total" hidden>{{strip_total}}
         <p class="chart-note">En tokens totales, la ejecución más cara de JavaScript usó {{js_total_ratio}}× los de la más barata.</p>
       </div>
-      <p class="chart-note">Cada punto es una ejecución. La marca ámbar es la mediana.</p>
+      <p class="chart-note">Marca ámbar: mediana.</p>
       <p class="caveat">Seis ejecuciones por lenguaje no bastan para decir qué lenguaje es el más barato.</p>
     </section>
 
     <section class="block" id="meter">
-      <h2><span>02</span> Qué incluye el recuento de tokens</h2>
+      <h2>Qué incluye el recuento de tokens</h2>
       <p class="say">El {{cache_pct}}% de todos los tokens procesados fue contexto en caché: el agente releyendo conversación que ya había visto. Por sesión osciló entre el {{cache_lo}}% y el {{cache_hi}}%. Cuanto más dura una sesión, más relee, así que los tokens totales reflejan sobre todo cuánto tiempo siguió trabajando el agente. Por eso la clasificación cuenta tokens de salida.</p>
       {{composition}}
       <ul class="notes">
@@ -70,7 +69,7 @@
     </section>
 
     <section class="block" id="how">
-      <h2><span>03</span> El recorrido</h2>
+      <h2>Método</h2>
       <ol class="course">
         <li><b>Una especificación.</b> Un programa de línea de comandos totalmente especificado: JSON de entrada, JSON de salida, determinista y con un conjunto cerrado de códigos de error.</li>
         <li><b>Cinco jugadores.</b> Python, JavaScript, Go, Rust y C. Cada uno tiene su propia sesión de agente, con herramientas, una shell y margen para probarse a sí mismo.</li>
@@ -86,7 +85,7 @@
     </section>
 
     <section class="block" id="fine-print">
-      <h2><span>04</span> La letra pequeña</h2>
+      <h2>La letra pequeña</h2>
       <div class="cards">
         <article><h3>Pasar ≠ ser correcto</h3><p>Todas las entregas pasan los tests puntuados, pero una batería finita no demuestra que el programa sea del todo correcto. Una revisión encontró dos errores en el evaluador, que se corrigieron y se volvió a puntuar. Ningún resultado de aprobado o suspenso cambió.</p></article>
         <article><h3>No es una evaluación cerrada</h3><p>Algunas especificaciones, tests y oráculos se corrigieron después de examinar las entregas. El historial de Git recoge cada cambio, pero no fue una evaluación prerregistrada.</p></article>
@@ -95,7 +94,7 @@
     </section>
 
     <section class="block" id="play">
-      <h2><span>05</span> Contribuir</h2>
+      <h2>Contribuir</h2>
       <p class="say">Todas las entregas y la batería completa de tests están en el repositorio, así que puedes comprobar estas cifras sin ejecutar ningún modelo.</p>
       <div class="play">
         <div>
@@ -122,7 +121,7 @@ benchmark/<wbr>adapters/<wbr>&lt;lang&gt;.json</code></pre>
     </section>
 
     <section class="block" id="data">
-      <h2><span>06</span> Todas las muestras</h2>
+      <h2>Todas las muestras</h2>
       <p class="say">Las {{sessions}} sesiones, sin filtrar. Descarga <a href="../dataset.csv">dataset.csv</a> o <a href="../dataset.json">dataset.json</a>.</p>
       <details class="twin"><summary>Mostrar las {{sessions}} filas</summary>{{samples_table}}</details>
     </section>
